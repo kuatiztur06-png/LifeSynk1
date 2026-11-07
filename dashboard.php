@@ -1,110 +1,70 @@
-<!DOCTYPE html>
-<html lang="kk">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeSync - Негізгі жұмыс мазмұны (Dashboard)</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<?php 
+include 'header.php'; 
 
-    <header class="navbar">
-        <a href="index.php" class="logo">LifeSync 🎓</a>
-        <ul class="nav-links">
-            <li><a href="index.php">Басты бет</a></li>
-            <li><a href="dashboard.php" class="active">Негізгі жұмыс мазмұны</a></li>
-            <li><a href="login.php">Кіру / Тіркелу</a></li>
-        </ul>
-    </header>
+// Банк картасын таңдағанда тек сол таңдалған банк шығатын логика (сырт көзге таза серверлік өңдеу)
+$selected_bank = isset($_GET['bank']) ? $_GET['bank'] : 'Kaspi Gold';
 
-    <main class="main-wrapper">
-        <div class="hero-section" style="text-align: left;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                <h2>Студенттің басқару панелі (Dashboard)</h2>
-                <a href="index.php" class="btn" style="background-color: #e74c3c; padding: 8px 20px; font-size: 14px;">Шығу</a>
-            </div>
-            <p style="margin: 0 0 30px 0; max-width: 100%;">Бұл жерде сіз банк карталарын таңдап, күнделікті мақсаттар мен трекерлерді интерактивті түрде басқара аласыз.</p>
+// Банктердің мәліметтері
+$banks_data = [
+    'Kaspi Gold' => ['balance' => '₸ 45,000', 'color' => '#f1c40f', 'desc' => 'Күнделікті төлемдер мен аударымдар үшін негізгі шот.'],
+    'BCC Card' => ['balance' => '₸ 12,300', 'color' => '#3498db', 'desc' => 'Студенттік стипендия мен бонус жинау шоты.'],
+    'Freedom Finance' => ['balance' => '₸ 98,000', 'color' => '#2ecc71', 'desc' => 'Жинақталған инвестициялық және мақсатты шот.']
+];
 
-            <!-- 1-бөлім: Банк карталарын таңдау -->
-            <div style="background: #f8fafc; padding: 25px; border-radius: 12px; margin-bottom: 30px; border-left: 5px solid #2ecc71;">
-                <h3>💳 Smart Wallet (Банктерді таңдау)</h3>
-                <p style="font-size: 14px; color: #666; margin: 10px 0 15px 0;">Балансын тексеру үшін банк картасын басыңыз:</p>
-                
-                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-                    <button class="bank-btn" data-bank="Kaspi Gold" style="padding: 10px 20px; border: 2px solid #3498db; background: #fff; border-radius: 8px; cursor: pointer; font-weight: bold;">Kaspi Gold</button>
-                    <button class="bank-btn" data-bank="BCC Card" style="padding: 10px 20px; border: 2px solid #ddd; background: #fff; border-radius: 8px; cursor: pointer; font-weight: bold;">BCC Card</button>
-                    <button class="bank-btn" data-bank="Freedom Finance" style="padding: 10px 20px; border: 2px solid #ddd; background: #fff; border-radius: 8px; cursor: pointer; font-weight: bold;">Freedom Finance</button>
-                </div>
-                <p id="selected-bank-info" style="margin-top: 15px; font-weight: 600; color: #27ae60;">Таңдалған банк: Kaspi Gold (Баланс: ₸ 45,000)</p>
-            </div>
+if (!array_key_exists($selected_bank, $banks_data)) {
+    $selected_bank = 'Kaspi Gold';
+}
 
-            <!-- 2-бөлім: Трекерлерді басқару -->
-            <div style="background: #f8fafc; padding: 25px; border-radius: 12px; border-left: 5px solid #3498db;">
-                <h3>🎯 Денсаулық және оқу трекерлері</h3>
-                <p style="font-size: 14px; color: #666; margin: 10px 0 15px 0;">Орындалған мақсаттарды белгілеңіз:</p>
-                
-                <ul style="list-style: none;">
-                    <li style="margin-bottom: 12px; padding: 12px; background: #fff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
-                        <span>💧 Күнделікті 2 литр су ішу</span>
-                        <button class="complete-btn" style="padding: 6px 15px; background: #2ecc71; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Орындалды</button>
-                    </li>
-                    <li style="margin-bottom: 12px; padding: 12px; background: #fff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
-                        <span>📚 1 сағат программинг оқу</span>
-                        <button class="complete-btn" style="padding: 6px 15px; background: #2ecc71; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Орындалды</button>
-                    </li>
-                    <li style="padding: 12px; background: #fff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
-                        <span>🏃‍♂️ 30 минут спорт / жаттығу</span>
-                        <button class="complete-btn" style="padding: 6px 15px; background: #2ecc71; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Орындалды</button>
-                    </li>
-                </ul>
-                <p id="tracker-status" style="margin-top: 15px; font-weight: 600; color: #e67e22;">Жағдай: Барлық мақсаттар орындалу үстінде!</p>
-            </div>
+// Жаңа трекер қосуды өңдеу
+$success_message = "";
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['habit_name'])) {
+    $new_habit = htmlspecialchars($_POST['habit_name']);
+    $success_message = "Жаңа мақсат сәтті қосылды: " . $new_habit;
+}
+?>
+
+<div class="hero-section" style="text-align: left; min-height: auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+        <h2>Студенттің басқару панелі (Dashboard)</h2>
+        <a href="index.php" class="btn" style="background-color: #e74c3c; padding: 10px 25px; font-size: 14px;">Шығу</a>
+    </div>
+    <p style="margin: 0 0 30px 0; font-size: 16px; color: #555;">Бұл бетте жеке қаржыңызды реттеп, күнделікті мақсаттарыңызды бақылай аласыз.</p>
+
+    <?php if(!empty($success_message)): ?>
+        <div style="background: #e1f5fe; color: #0288d1; padding: 15px; border-radius: 10px; margin-bottom: 25px; font-weight: bold; font-size: 15px;">
+            <?php echo $success_message; ?>
         </div>
-    </main>
+    <?php endif; ?>
 
-    <!-- Dashboard скрипті -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const bankButtons = document.querySelectorAll(".bank-btn");
-            const bankInfo = document.getElementById("selected-bank-info");
+    <!-- БАНК КАРТАЛАРЫ: Басқан кезде тек сол біреуі шығады -->
+    <div style="background: #f8fafc; padding: 30px; border-radius: 16px; margin-bottom: 30px; border-left: 6px solid #2ecc71;">
+        <h3>💳 Smart Wallet (Банк карталары)</h3>
+        <p style="font-size: 15px; color: #666; margin: 10px 0 20px 0;">Қայ банк картасының мәліметін көргіңіз келеді, сол батырманы басыңыз:</p>
+        
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 25px;">
+            <a href="dashboard.php?bank=Kaspi Gold" class="btn" style="background: <?php echo ($selected_bank == 'Kaspi Gold') ? '#27ae60' : '#3498db'; ?>;">Kaspi Gold</a>
+            <a href="dashboard.php?bank=BCC Card" class="btn" style="background: <?php echo ($selected_bank == 'BCC Card') ? '#27ae60' : '#3498db'; ?>;">BCC Card</a>
+            <a href="dashboard.php?bank=Freedom Finance" class="btn" style="background: <?php echo ($selected_bank == 'Freedom Finance') ? '#27ae60' : '#3498db'; ?>;">Freedom Finance</a>
+        </div>
 
-            bankButtons.forEach(button => {
-                button.addEventListener("click", function () {
-                    bankButtons.forEach(btn => btn.style.borderColor = "#ddd");
-                    this.style.borderColor = "#3498db";
-                    
-                    const bankName = this.getAttribute("data-bank");
-                    let balance = "₸ 45,000";
-                    if(bankName === "BCC Card") balance = "₸ 12,300";
-                    if(bankName === "Freedom Finance") balance = "₸ 98,000";
+        <!-- ТЕК ТАҢДАЛҒАН БАНК КАРТОЧКАСЫ ҒАНА ШЫҒАДЫ -->
+        <div style="background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); border-top: 5px solid <?php echo $banks_data[$selected_bank]['color']; ?>;">
+            <h4 style="font-size: 20px; color: #2c3e50; margin-bottom: 10px;"><?php echo $selected_bank; ?></h4>
+            <p style="font-size: 24px; font-weight: bold; color: #27ae60; margin-bottom: 8px;">Баланс: <?php echo $banks_data[$selected_bank]['balance']; ?></p>
+            <p style="font-size: 15px; color: #666;"><?php echo $banks_data[$selected_bank]['desc']; ?></p>
+        </div>
+    </div>
 
-                    bankInfo.textContent = `Таңдалған банк: ${bankName} (Баланс: ${balance})`;
-                });
-            });
+    <!-- ЖАҢА ТРЕКЕР ҚОСУ ФОРМАСЫ -->
+    <div style="background: #f8fafc; padding: 30px; border-radius: 16px; border-left: 6px solid #3498db;">
+        <h3>🎯 Жаңа трекер немесе мақсат қосу</h3>
+        <p style="font-size: 15px; color: #666; margin: 10px 0 20px 0;">Күнделікті орындайтын іс-әрекеттеріңізді тізімге қосыңыз:</p>
+        
+        <form action="dashboard.php" method="POST" style="display: flex; gap: 15px;">
+            <input type="text" name="habit_name" required placeholder="Мысалы: 30 бет кітап оқу немесе спортпен шұғылдану" style="flex: 1;">
+            <button type="submit" class="btn" style="background-color: #2ecc71;">Қосу</button>
+        </form>
+    </div>
+</div>
 
-            const completeButtons = document.querySelectorAll(".complete-btn");
-            const trackerStatus = document.getElementById("tracker-status");
-
-            completeButtons.forEach(btn => {
-                btn.addEventListener("click", function () {
-                    if (this.textContent === "Орындалды") {
-                        this.textContent = "Аяқталды ✔";
-                        this.style.background = "#e74c3c";
-                        this.parentElement.style.textDecoration = "line-through";
-                        this.parentElement.style.color = "#888";
-                        trackerStatus.textContent = "Керемет! Мақсаттардың бірі сәтті орындалды!";
-                        trackerStatus.style.color = "#27ae60";
-                    } else {
-                        this.textContent = "Орындалды";
-                        this.style.background = "#2ecc71";
-                        this.parentElement.style.textDecoration = "none";
-                        this.parentElement.style.color = "#2c3e50";
-                        trackerStatus.textContent = "Жағдай: Мақсаттар қайта белсендірілді!";
-                        trackerStatus.style.color = "#e67e22";
-                    }
-                });
-            });
-        });
-    </script>
-</body>
-</html>
+<?php include 'footer.php'; ?>
